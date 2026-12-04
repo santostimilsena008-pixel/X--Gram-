@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1A1128;
+  --color-muted: #5E5470;
+  --color-purple-deep: #4C1D95;
+  --color-purple-mid: #6D28D9;
+  --color-pink-accent: #DB2777;
+  --color-pink-bright: #EC4899;
+  --color-surface-subtle: #FAF8FC;
+  --color-hairline: #EBE7F3;
+}
+
+:root {
+  --xgram-accent-primary: #4C1D95;
+  --xgram-accent-secondary: #DB2777;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    color: #f5f3ff;
+    background-color: #110b1d;
+  }
+
+  html.font-small {
+    font-size: 14px;
+  }
+  html.font-medium {
+    font-size: 16px;
+  }
+  html.font-large {
+    font-size: 18px;
+  }
+  html.larger-text {
+    font-size: 18px;
+  }
+  html.font-large.larger-text {
+    font-size: 20px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Dual-theme neutral surface & text pairing (preserves .text-white on gradients & buttons) */
+html.dark body {
+  background-color: #110b1d;
+  color: #f5f3ff;
+}
+
+html.dark .bg-white {
+  background-color: #1a122b;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(26, 18, 43, 0.95);
+}
+
+html.dark .bg-\[\#FAF8FC\],
+html.dark .bg-\[\#FAF8FC\]\/60,
+html.dark .bg-\[\#FAF8FC\]\/80 {
+  background-color: #231839;
+}
+
+html.dark .bg-\[\#FDF6FA\] {
+  background-color: #2b1838;
+}
+
+html.dark .text-\[\#1A1128\] {
+  color: #f5f3ff;
+}
+
+html.dark .text-\[\#5E5470\] {
+  color: #b9aed4;
+}
+
+html.dark .text-\[\#4C1D95\] {
+  color: #c4b5fd;
+}
+
+html.dark .text-\[\#DB2777\] {
+  color: #f472b6;
+}
+
+html.dark .border-\[\#EBE7F3\],
+html.dark .border-\[\#E2DDF0\] {
+  border-color: #342650;
+}
+
+html.dark .divide-\[\#EBE7F3\] > :not(:last-child) {
+  border-color: #342650;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #231839;
+  color: #f5f3ff;
+  border-color: #3c2c5e;
+}
+
+/* Brand theme accents */
+html.theme-pink {
+  --xgram-accent-primary: #DB2777;
+  --xgram-accent-secondary: #EC4899;
+}
+
+html.theme-pink .xgram-accent-bg {
+  background: linear-gradient(to right, #BE185D, #EC4899);
+}
+
+html.theme-custom .xgram-accent-bg {
+  background: linear-gradient(to right, var(--xgram-accent-primary), var(--xgram-accent-secondary));
+}
+
+.xgram-accent-text {
+  color: var(--xgram-accent-primary);
+}
+
+/* Accessibility: High Contrast & Reduce Motion */
+html.high-contrast .border-\[\#EBE7F3\],
+html.high-contrast .border-\[\#E2DDF0\] {
+  border-color: #4c1d95;
+}
+
+html.dark.high-contrast .border-\[\#EBE7F3\],
+html.dark.high-contrast .border-\[\#E2DDF0\] {
+  border-color: #e9d5ff;
+}
+
+html.high-contrast *:focus-visible {
+  outline: 2px solid var(--xgram-accent-secondary);
+  outline-offset: 2px;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide horizontal scrollbar for story rail & filter chips while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
